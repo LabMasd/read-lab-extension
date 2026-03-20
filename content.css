@@ -1,0 +1,28 @@
+/* ─── read.Lab injected styles ─── */
+
+/* Line spacing applied when active */
+.readlab-active p,
+.readlab-active li,
+.readlab-active td,
+.readlab-active th,
+.readlab-active dd,
+.readlab-active blockquote,
+.readlab-active figcaption {
+  line-height: var(--readlab-line-height, 1.8) !important;
+}
+
+/* Dim mode: fade the non-bold portions */
+.readlab-dim [data-readlab="r"] {
+  opacity: 0.48;
+}
+
+/* Smooth transition when toggling */
+.readlab-active [data-readlab="wrapper"] {
+  transition: opacity 0.15s ease;
+}
+
+/* Ensure bold parts stay crisp */
+[data-readlab="b"] {
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}

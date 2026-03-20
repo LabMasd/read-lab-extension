@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "read.Lab",
+  "description": "Bionic-style speed reading for any webpage. Bold the first part of words to help your eyes move faster through text.",
+  "version": "1.0.0",
+  "author": "read.Lab",
+  "permissions": ["activeTab", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #f2f2f2;
+    color: #1a1a1a;
+    width: 280px;
+    padding: 20px;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .logo {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    color: #666666;
+  }
+
+  .version {
+    font-size: 10px;
+    color: #aaaaaa;
+    font-weight: 500;
+  }
+
+  /* ─── Toggle ─── */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #ffffff;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #d8d8d8;
+  }
+
+  .toggle-label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .toggle-label small {
+    display: block;
+    font-size: 11px;
+    color: #888888;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .toggle {
+    position: relative;
+    width: 44px;
+    height: 26px;
+    cursor: pointer;
+  }
+
+  .toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .toggle-track {
+    position: absolute;
+    inset: 0;
+    background: #d8d8d8;
+    border-radius: 13px;
+    transition: background 0.25s;
+  }
+
+  .toggle input:checked + .toggle-track {
+    background: #1a1a1a;
+  }
+
+  .toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.25s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  .toggle input:checked ~ .toggle-thumb {
+    transform: translateX(18px);
+  }
+
+  /* ─── Slider ─── */
+  .control-group {
+    padding: 14px 16px;
+    background: #ffffff;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #d8d8d8;
+  }
+
+  .control-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .control-label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .control-value {
+    font-size: 12px;
+    color: #888888;
+    font-weight: 500;
+  }
+
+  .slider {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    outline: none;
+  }
+
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    cursor: pointer;
+    border: 2px solid #f2f2f2;
+    box-shadow: 0 0 0 1px #1a1a1a;
+  }
+
+  /* ─── Presets ─── */
+  .presets {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .preset-btn {
+    flex: 1;
+    padding: 6px 0;
+    border: 1px solid #d8d8d8;
+    border-radius: 8px;
+    background: #f2f2f2;
+    color: #666;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .preset-btn.active {
+    border-color: #1a1a1a;
+    background: #1a1a1a;
+    color: #f2f2f2;
+  }
+
+  .preset-btn:hover {
+    border-color: #999;
+  }
+
+  /* ─── Shortcut hint ─── */
+  .shortcut {
+    text-align: center;
+    font-size: 11px;
+    color: #aaaaaa;
+    margin-top: 4px;
+  }
+
+  .shortcut kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    background: #e8e8e8;
+    border-radius: 4px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    border: 1px solid #d0d0d0;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">read<span>.Lab</span></div>
+  <div class="version">v1.0</div>
+</div>
+
+<!-- Main toggle -->
+<div class="toggle-row">
+  <div class="toggle-label">
+    Bionic Reading
+    <small>Transform page text</small>
+  </div>
+  <label class="toggle">
+    <input type="checkbox" id="toggleBionic">
+    <div class="toggle-track"></div>
+    <div class="toggle-thumb"></div>
+  </label>
+</div>
+
+<!-- Bold intensity -->
+<div class="control-group">
+  <div class="control-header">
+    <span class="control-label">Bold intensity</span>
+    <span class="control-value" id="intensityValue">Medium</span>
+  </div>
+  <input type="range" class="slider" id="intensitySlider" min="1" max="3" value="2" step="1">
+  <div class="presets">
+    <button class="preset-btn" data-val="1">Light</button>
+    <button class="preset-btn active" data-val="2">Medium</button>
+    <button class="preset-btn" data-val="3">Heavy</button>
+  </div>
+</div>
+
+<!-- Line spacing -->
+<div class="control-group">
+  <div class="control-header">
+    <span class="control-label">Line spacing</span>
+    <span class="control-value" id="spacingValue">1.8×</span>
+  </div>
+  <input type="range" class="slider" id="spacingSlider" min="1.4" max="2.6" value="1.8" step="0.2">
+</div>
+
+<!-- Dim non-bold -->
+<div class="toggle-row">
+  <div class="toggle-label">
+    Dim unfocused text
+    <small>Fade non-bold letters</small>
+  </div>
+  <label class="toggle">
+    <input type="checkbox" id="toggleDim" checked>
+    <div class="toggle-track"></div>
+    <div class="toggle-thumb"></div>
+  </label>
+</div>
+
+<div class="shortcut"><kbd>Alt</kbd> + <kbd>R</kbd> to toggle on any page</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
